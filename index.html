@@ -787,31 +787,24 @@ button.cand-row:active,button.evt-row:active{background:var(--surface-active)}
 
 <style>
 /* ============================================================
-   Glass pass — frosted surfaces over a deep night gradient.
-   Background: black to deep blue/violet with a few large, soft
-   glows and a sparse scatter of faint stars (fixed layer, so
-   the colour behind a card shifts as the layout moves).
-   Darker backdrop, thinner glass: surfaces are ~30% opaque
-   so the gradient reads through them; secondary labels
-   step up (.78/.62) to hold contrast on the thinner fill.
-   Surfaces: translucent dark fill + backdrop blur/saturate,
-   hairline light edge, 1px inner top highlight — Apple
-   vibrancy / Liquid Glass material. Accent stays white; the
-   only colour is the background. Secondary labels step up a
-   notch (.70/.55) so they stay readable on glass.
+   Glass pass — frosted surfaces over pure black (#000).
+   No gradient, glow or stars: the backdrop is flat black and
+   the glass reads as a thin translucent film on it —
+   hairline light edge, 1px inner top highlight, faint sheen.
+   Secondary labels stay stepped up (.78/.62) for contrast.
    Blur is applied only to real surfaces (header, cards,
    panels, detail head, sticky result), never to pills/rows.
    ============================================================ */
 :root{
-  --bg:#03040a;
-  --surface:rgba(18,20,36,.30);
+  --bg:#000000;
+  --surface:rgba(255,255,255,.06);
   --surface-hover:rgba(255,255,255,.09);
   --surface-active:rgba(255,255,255,.15);
   --surface-selected:rgba(255,255,255,.11);
   --line:rgba(255,255,255,.13);
   --line-strong:rgba(255,255,255,.28);
-  --dim:rgba(235,238,255,.78);
-  --dim3:rgba(235,238,255,.62);
+  --dim:rgba(235,235,245,.78);
+  --dim3:rgba(235,235,245,.62);
   --fill:rgba(255,255,255,.08);
   --fill2:rgba(255,255,255,.14);
   --edge:inset 0 1px 0 rgba(255,255,255,.16),
@@ -823,40 +816,13 @@ button.cand-row:active,button.evt-row:active{background:var(--surface-active)}
   --glass:blur(16px) saturate(140%);
   --sheen:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 42%,rgba(255,255,255,0) 70%);
 }
-html{background:#020308}
-body{
-  background:
-    radial-gradient(760px 520px at 88% -12%,rgba(99,102,241,.17),transparent 68%),
-    radial-gradient(820px 560px at 4% 112%,rgba(45,80,190,.15),transparent 68%),
-    radial-gradient(560px 420px at 54% 48%,rgba(124,58,210,.07),transparent 70%),
-    linear-gradient(162deg,#03040a 0%,#060819 40%,#0c0924 74%,#04050c 100%);
-  background-attachment:fixed;
-}
-/* sparse stars + a faint moonlit wash, fixed behind everything */
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:
-    radial-gradient(1px 1px at 7% 18%,rgba(255,255,255,.55),transparent 70%),
-    radial-gradient(1px 1px at 16% 64%,rgba(255,255,255,.38),transparent 70%),
-    radial-gradient(1.5px 1.5px at 24% 9%,rgba(255,255,255,.5),transparent 70%),
-    radial-gradient(1px 1px at 33% 38%,rgba(255,255,255,.32),transparent 70%),
-    radial-gradient(1px 1px at 42% 82%,rgba(255,255,255,.4),transparent 70%),
-    radial-gradient(1.5px 1.5px at 51% 16%,rgba(255,255,255,.45),transparent 70%),
-    radial-gradient(1px 1px at 59% 58%,rgba(255,255,255,.3),transparent 70%),
-    radial-gradient(1px 1px at 67% 27%,rgba(255,255,255,.42),transparent 70%),
-    radial-gradient(1.5px 1.5px at 74% 74%,rgba(255,255,255,.36),transparent 70%),
-    radial-gradient(1px 1px at 82% 44%,rgba(255,255,255,.48),transparent 70%),
-    radial-gradient(1px 1px at 91% 20%,rgba(255,255,255,.34),transparent 70%),
-    radial-gradient(1px 1px at 95% 68%,rgba(255,255,255,.44),transparent 70%),
-    radial-gradient(1px 1px at 12% 90%,rgba(255,255,255,.3),transparent 70%),
-    radial-gradient(1px 1px at 47% 44%,rgba(255,255,255,.28),transparent 70%),
-    radial-gradient(260px 260px at 90% 4%,rgba(205,218,255,.08),transparent 70%);
-}
+html{background:#000000}
+body{background:#000000}
 header,main{position:relative;z-index:1}
 
 /* header + segmented control: one frosted toolbar */
 header{
-  background:rgba(6,7,18,.30);
+  background:rgba(0,0,0,.30);
   -webkit-backdrop-filter:blur(20px) saturate(140%);
   backdrop-filter:blur(20px) saturate(140%);
   border-bottom:.5px solid rgba(255,255,255,.10);
@@ -884,7 +850,7 @@ header{
   -webkit-backdrop-filter:var(--glass);
   backdrop-filter:var(--glass);
 }
-.icon-cell:hover,.num-cell:hover{background-color:rgba(34,37,58,.42)}
+.icon-cell:hover,.num-cell:hover{background-color:rgba(255,255,255,.10)}
 .icon-cell:active,.num-cell:active{background-color:rgba(255,255,255,.13)}
 .icon-cell img{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),
   0 4px 14px rgba(0,0,0,.35)}
@@ -898,7 +864,7 @@ header{
 
 /* detail head + jump strip share the toolbar material */
 .detail-head{
-  background:rgba(6,7,18,.26);
+  background:rgba(0,0,0,.26);
   -webkit-backdrop-filter:blur(20px) saturate(140%);
   backdrop-filter:blur(20px) saturate(140%);
   border-bottom:.5px solid rgba(255,255,255,.10);
@@ -917,7 +883,7 @@ header{
    rows scrolling under it never fight the answer */
 @media (max-width:1100px){
   .sticky-result{
-    background:rgba(6,7,18,.48);
+    background:rgba(0,0,0,.48);
     -webkit-backdrop-filter:blur(20px) saturate(140%);
     backdrop-filter:blur(20px) saturate(140%);
     border-bottom:.5px solid rgba(255,255,255,.10);
@@ -928,12 +894,12 @@ header{
 /* no backdrop support / reduced transparency: deepen the fill
    so text contrast never depends on the blur */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  :root{--surface:rgba(20,22,38,.88)}
-  header,.detail-head,.sticky-result{background:rgba(9,11,26,.92)}
+  :root{--surface:rgba(28,28,30,.88)}
+  header,.detail-head,.sticky-result{background:rgba(0,0,0,.92)}
 }
 @media (prefers-reduced-transparency:reduce){
-  :root{--surface:rgba(20,22,38,.94);--glass:none}
-  header,.detail-head,.sticky-result{background:rgba(9,11,26,.96);
+  :root{--surface:rgba(28,28,30,.94);--glass:none}
+  header,.detail-head,.sticky-result{background:rgba(0,0,0,.96);
     -webkit-backdrop-filter:none;backdrop-filter:none}
   .icon-cell,.num-cell,.sec,.boss-panel{
     -webkit-backdrop-filter:none;backdrop-filter:none}
